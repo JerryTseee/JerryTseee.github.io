@@ -103,6 +103,9 @@ footer p { font-size: 12px; }
 
 @media (max-width: 767px) {
   main { max-width: 752px; padding: 16px; }
+}
+
+@media (max-width: 699px) {
   .thumbnail { display: none; }
   .background-columns { grid-template-columns: minmax(0, 1fr); }
 }
