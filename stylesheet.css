@@ -87,6 +87,12 @@ section > .publication { margin-inline: -12px; }
 .venue { margin-top: 4px; font-size: 11px; font-style: italic; line-height: 1.4; }
 .description { margin-top: 4px; color: var(--secondary); font-size: 12px; }
 
+.background-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+}
 .entry { margin-bottom: 4px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
 .entry:last-child { margin-bottom: 0; border-bottom: 0; }
 .entry > * + * { margin-top: 4px; }
@@ -98,6 +104,7 @@ footer p { font-size: 12px; }
 @media (max-width: 767px) {
   main { max-width: 752px; padding: 16px; }
   .thumbnail { display: none; }
+  .background-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
