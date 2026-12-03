@@ -2,514 +2,181 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="author" content="Wangpok Tse">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Wangpok Tse">
+  <meta name="description" content="Wangpok Tse (Jerry), undergraduate at the University of Hong Kong. Research in generative AI, motion generation, and digital human modeling.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#030712">
   <title>Wangpok Tse (Jerry) | 谢宏博</title>
-  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
-
-  <style>
-    /* 页面灰色背景 */
-    body {
-      background-color: #e8e8e8;
-      margin: 0;
-      padding: 20px 0;
-    }
-    
-    /* 模块卡片统一样式 */
-    .module-card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
-      padding: 24px 28px;
-      margin-bottom: 32px;
-      max-width: 860px;
-      margin-left: auto;
-      margin-right: auto;
-      transition: box-shadow 0.2s ease;
-    }
-    
-    .module-card:hover {
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
-    }
-    
-    /* 条目间距 */
-    .entry-spacer {
-      height: 28px;
-    }
-    
-    /* 移动端适配 */
-    @media (max-width: 768px) {
-      body { padding: 3px 0; }
-      .module-card { padding: 6px; }
-      .module-card td[style*="text-align:right"] {
-        padding-left: 1px;
-      }
-
-    }
-
-    
-    #map {
-      height: 400px;
-      width: 100%;
-    }
-    .custom-tooltip {
-      max-width: 400px;
-      background: white;
-      border: 1px solid #ccc;
-      box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-      padding: 10px;
-    }
-    .custom-tooltip img {
-      max-width: 100%;
-      height: auto;
-      margin-top: 5px;
-      display: block;
-    }
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      overflow: auto;
-      background-color: rgba(0,0,0,0.5);
-    }
-    .modal-content {
-      background-color: #fefefe;
-      margin: 15% auto;
-      padding: 20px;
-      border: 1px solid #888;
-      width: 80%;
-      max-width: 500px;
-      border-radius: 5px;
-    }
-    .close {
-      color: #aaa;
-      float: right;
-      font-size: 28px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .close:hover,
-    .close:focus {
-      color: black;
-      text-decoration: none;
-    }
-    a {
-    color: #bd5309;
-    /* color: #00008B; */
-    }
-    
-    /* Optional: Add hover effect */
-    a:hover {
-      /* color: #00008B; */
-      color: #6b2e04;
-    }
-
-    body {
-      zoom: 0.77;
-      /* background-color: #f5f5f5; */
-    }
-
-
-  </style>
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+  <main>
+    <header class="profile">
+      <div class="profile-info">
+        <h1>Wangpok Tse <span lang="zh">谢宏博</span></h1>
+        <p class="intro">Undergraduate Student · The University of Hong Kong</p>
+        <p class="location">Hong Kong, China</p>
+        <nav class="contact-links" aria-label="Contact and profiles">
+          <a href="mailto:crazytse@connect.hku.hk" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=nKap9-EAAAAJ" aria-label="Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 0 12l4.8 3.6V12L12 6.6l7.2 5.4v3.6L24 12 12 3Zm0 8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+          </a>
+          <a href="https://github.com/JerryTseee" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 5v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.5-3.7 4.9 4.9 0 0 0-.1-3.7S17.5.9 15 2.6a12.8 12.8 0 0 0-7 0C5.5.9 4.3 1.2 4.3 1.2a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.5 3.7c0 5.3 3.2 6.5 6.2 6.8a3.4 3.4 0 0 0-.9 2.7V22"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jerrytsee/" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://x.com/Jerry_Tsee" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h4l12 18h-4L4 3Zm16 0L4 21"/></svg>
+          </a>
+        </nav>
+      </div>
+      <a class="portrait-link" href="images/happy.jpg" aria-label="View full profile photo">
+        <img class="portrait" src="images/happy.jpg" alt="Wangpok Tse" width="96" height="128">
+      </a>
+    </header>
 
-  
-        <div class="module-card">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr style="padding:0px">
-                <td style="padding:2.5%;width:33%;max-width:33%">
-                  <a href="images/happy.jpg"><img style="width:63%;max-width:100%;object-fit: cover; border-radius: 8%;" alt="profile photo" src="images/happy.jpg" class="hoverZoomLink"></a>
-                </td>
-                <td style="padding:2.5%;width:63%;vertical-align:middle">
-                  <p class="name" style="text-align: center;">Wangpok Tse</p>
-                  <p>
-                    I am an undergraduate student at <a href="https://www.hku.hk/">the University of Hong Kong</a>, pursuing a BEng and a BBA degree, and I had the opportunity to work with <a href="https://i.cs.hku.hk/~taku/">Prof. Taku Komura</a> and <a href="https://liuyuan-pal.github.io/">Prof. Yuan Liu</a> during my undergraduate studies. Connect at crazytse@connect.hku.hk<br>
-                  </p>
-                  <p style="text-align:center">
-                    <a href="https://www.linkedin.com/in/jerrytsee/">LinkedIn</a> &nbsp;/&nbsp;
-                    <a href="https://scholar.google.com/citations?hl=en&user=nKap9-EAAAAJ">Scholar</a> &nbsp;/&nbsp;
-                    <a href="https://github.com/JerryTseee">Github</a> &nbsp;/&nbsp;
-                    <a href="https://github.com/JerryTseee">CV</a> &nbsp;/&nbsp;
-                    <a href="https://x.com/Jerry_Tsee">X</a>
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+    <section aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <p class="rich-links">I am an undergraduate student at <a href="https://www.hku.hk/">the University of Hong Kong</a>, pursuing a BEng and a BBA degree. During my undergraduate studies, I have had the opportunity to work with <a href="https://i.cs.hku.hk/~taku/">Prof. Taku Komura</a> and <a href="https://liuyuan-pal.github.io/">Prof. Yuan Liu</a>.</p>
+      <p>My research focuses on generative AI and machine learning, especially in video generation and digital human modeling (motion generation, motion capture, humanoid intelligence). I'm exploring how these technologies can bring benefits in fields like AR/VR, humanoid robots, film/game industry and computer graphics.</p>
+    </section>
+
+    <section aria-labelledby="publications">
+      <h2 id="publications">Research Publications</h2>
+      <div class="publication-list">
+
+        <article class="publication">
+          <a class="thumbnail" href="https://arxiv.org/pdf/2506.00173" aria-label="Read MotionPersona PDF">
+            <img src="images/publications/motionpersona-first-page.jpg" alt="First page of the MotionPersona paper" width="74" height="96" loading="lazy">
+          </a>
+          <div class="publication-info">
+            <h3><a href="https://motionpersona25.github.io/">MotionPersona: Real-Time Locomotion Control across Personas, Bodies, and Styles</a></h3>
+            <p class="authors">Mingyi Shi, Wei Liu, Jidong Mei, <strong>Wangpok Tse</strong>, Rui Chen, Xuelin Chen, Taku Komura</p>
+            <nav class="paper-links" aria-label="MotionPersona resources">
+              <a href="https://motionpersona25.github.io/">[Project page]</a>
+              <a href="https://github.com/AIGAnimation/MotionPersona.git">[Code]</a>
+              <a href="https://arxiv.org/abs/2506.00173">[Paper]</a>
+              <a href="https://huggingface.co/datasets/myshi/MotionPersonaX">[Dataset]</a>
+            </nav>
+            <p class="venue">arXiv Preprint, 2025</p>
+            <p class="description">A real-time character controller that generates motion animations for specific character traits, body shapes, and styles from one shared model trained on cross-body data.</p>
+          </div>
+        </article>
+
+        <article class="publication">
+          <a class="thumbnail" href="https://arxiv.org/pdf/2509.05747" aria-label="Read InterAct PDF">
+            <img src="images/publications/interact-first-page.jpg" alt="First page of the InterAct paper" width="74" height="96" loading="lazy">
+          </a>
+          <div class="publication-info">
+            <h3><a href="https://hku-cg.github.io/interact/">InterAct: A Large-Scale Dataset of Dynamic, Expressive and Interactive Activities between Two People in Daily Scenarios</a></h3>
+            <p class="authors">Leo Ho*, Yinghao Huang*, Dafei Qin, Mingyi Shi, <strong>Wangpok Tse</strong>, Wei Liu, Junichi Yamagishi, Taku Komura</p>
+            <nav class="paper-links" aria-label="InterAct resources">
+              <a href="https://hku-cg.github.io/interact/">[Project page]</a>
+              <a href="https://www.youtube.com/watch?v=CYY6ghLdXJY">[Video]</a>
+              <a href="https://dl.acm.org/doi/10.1145/3747871">[Paper]</a>
+              <a href="https://huggingface.co/datasets/leohocs/interact">[Dataset]</a>
+            </nav>
+            <p class="venue">ACM Symposium on Computer Animation (SCA), 2025 · Vancouver, Canada</p>
+            <p class="description">A multi-modal motion capture dataset featuring 241 sequences of dynamic two-person interactions, capturing speech, motions, and expressions over long durations.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Selected Projects</h2>
+
+      <article class="publication">
+        <div class="publication-info">
+          <h3><a href="https://github.com/AfterJourney00/mmd_to_smpl.git">3D Motion Synthesis from MikuMikuDance to SMPL Human Model</a></h3>
+          <p class="authors">Chengfeng Zhao, Junbo Qi, <strong>Wangpok Tse</strong>, Zekai Gu</p>
+          <nav class="paper-links" aria-label="MMD to SMPL resources">
+            <a href="https://github.com/AfterJourney00/mmd_to_smpl.git">[Project page]</a>
+          </nav>
+          <p class="venue">2025–2026 Research Internship at IGL-HKUST</p>
+          <p class="description">An automated workflow for composing, rendering, and retargeting humanoid MikuMikuDance (MMD) characters driven by any MMD animations in any Blender scenes.</p>
         </div>
+      </article>
 
+    </section>
 
-          
-          <div class="module-card">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Research Publications</h2>
-                  <p>
-                    My research focuses on generative AI and machine learning, especially in video generation and digital human modeling (motion generation, motion capture, humanoid intelligence). I'm exploring how these technologies can bring benefits in fields like AR/VR, humanoid robots, film/game industry and computer graphics.
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Professional Experiences</h2>
+      <div class="entry-list">
 
+        <article class="entry">
+          <p class="date">2026.09 – Present</p>
+          <h3>Tencent Games, Motus AI Team</h3>
+          <p>Research Scientist Intern</p>
+          <p>Shenzhen, China</p>
+        </article>
 
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              
-              <tr onmouseout="bog_stop()" onmouseover="bog_start()">
-                <td style="padding:16px;width:20%;vertical-align:middle">
-                  <div class="one">
-                    <div class="two" id="bog_image">
-                      <!-- 删除视频，只保留图片 -->
-                    </div>
-                    <img src="images/moper.png" width="100%" style="border-radius: 8%;">
-                  </div>
-                  <script>
-                    function bog_start() {
-                      document.getElementById('bog_image').style.opacity = "1";
-                    }
-                    function bog_stop() {
-                      document.getElementById('bog_image').style.opacity = "0";
-                    }
-                    bog_stop();
-                  </script>
-                </td>
-                <td style="padding:8px;width:80%;vertical-align:middle">
-                  <a href="https://motionpersona25.github.io/">
-                    <span class="papertitle">MotionPersona: Real-Time Locomotion Control across Personas, Bodies, and Styles</span>
-                  </a>
-                  <br>
-                  Mingyi Shi, Wei Liu, Jidong Mei, <strong>Wangpok Tse</strong>, Rui Chen, Xuelin Chen, Taku Komura
-                  <br>
-                  <em>Arxiv Preprint 2025</em>
-                  <br>
-                  <a href="https://motionpersona25.github.io/">[project page]</a> /
-                  <a href="https://github.com/AIGAnimation/MotionPersona.git">[code]</a> /
-                  <a href="https://arxiv.org/abs/2506.00173">[paper]</a> /
-                  <a href="https://huggingface.co/datasets/myshi/MotionPersonaX">[dataset]</a>
-                  <p></p>
-                  <p>
-                    A real-time character controller that generates motion animations for specific character traits, body shapes, and styles from one shared model trained on cross-body data.
-                  </p>
-                </td>
-              </tr>
-              
+        <article class="entry">
+          <p class="date">2026.06 – 2026.08</p>
+          <h3>The Swire Group</h3>
+          <p>AI Engineer Summer Intern</p>
+          <p>Hong Kong, China</p>
+        </article>
 
-              <tr onmouseout="smerf_stop()" onmouseover="smerf_start()">
-                <td style="padding:16px;width:20%;vertical-align:middle">
-                  <div class="one">
-                    <div class="two" id="smerf_image">
-                      <!-- 删除视频，只保留图片 -->
-                    </div>
-                    <img src="images/myfir.jpg" width="100%" style="border-radius: 8%;">
-                  </div>
-                  <script>
-                    function smerf_start() {
-                      document.getElementById('smerf_image').style.opacity = "1";
-                    }
-                    function smerf_stop() {
-                      document.getElementById('smerf_image').style.opacity = "0";
-                    }
-                    smerf_stop();
-                  </script>
-                </td>
-                <td style="padding:8px;width:80%;vertical-align:middle">
-                  <a href="https://hku-cg.github.io/interact/">
-                    <span class="papertitle">InterAct: A Large-Scale Dataset of Dynamic, Expressive and Interactive Activities between Two People in Daily Scenarios</span>
-                  </a>
-                  <br>
-                  Leo Ho*, Yinghao Huang*, Dafei Qin, Mingyi Shi, <strong>Wangpok Tse</strong>, Wei Liu, Junichi Yamagishi, Taku Komura
-                  <br>
-                  <em>ACM Symposium on Computer Animation (SCA) 2025, Vancouver, Canada</em>
-                  <br>
-                  <a href="https://hku-cg.github.io/interact/">[project page]</a> /
-                  <a href="https://www.youtube.com/watch?v=CYY6ghLdXJY">[video]</a> /
-                  <a href="https://dl.acm.org/doi/10.1145/3747871">[paper]</a> /
-                  <a href="https://huggingface.co/datasets/leohocs/interact">[dataset]</a>
-                  <p></p>
-                  <p>
-                    A multi-modal motion capture dataset featuring 241 sequences of dynamic two-person interactions, capturing speech, motions, and expressions over long durations.
-                  </p>
-                </td>
-              </tr>
-              
-            </tbody>
-          </table>
-          </div>
+        <article class="entry">
+          <p class="date">2025.06 – 2025.08</p>
+          <h3>BPS Global Group</h3>
+          <p>AI Engineer Summer Intern</p>
+          <p>Hong Kong, China</p>
+        </article>
 
+        <article class="entry">
+          <p class="date">2025.06 – 2025.08</p>
+          <h3>HKUST Intelligent Graphics Lab</h3>
+          <p>Research Assistant Intern</p>
+          <p class="rich-links">Supervised by <a href="https://liuyuan-pal.github.io/">Prof. Yuan Liu</a></p>
+          <p>Hong Kong, China</p>
+        </article>
 
-          <div class="module-card">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Selected Projects</h2>
-                  <p>
-                    Here are some of my selected projects in artificial intelligence and their applications across various domains.
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <article class="entry">
+          <p class="date">2024.06 – 2025.04</p>
+          <h3>HKU Computer Graphics Lab</h3>
+          <p>Research Assistant Intern</p>
+          <p class="rich-links">Supervised by <a href="https://i.cs.hku.hk/~taku/">Prof. Taku Komura</a></p>
+          <p>Hong Kong, China</p>
+        </article>
 
-      
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              
-              <tr onmouseout="bog_stop()" onmouseover="bog_start()">
-                <td style="padding:16px;width:20%;vertical-align:middle">
-                  <div class="one">
-                    <div class="two" id="bog_image">
-                      <!-- 删除视频，只保留图片 -->
-                    </div>
-                    <img src="images/mmd.jpeg" width="100%" style="border-radius: 8%;">
-                  </div>
-                  <script>
-                    function bog_start() {
-                      document.getElementById('bog_image').style.opacity = "1";
-                    }
-                    function bog_stop() {
-                      document.getElementById('bog_image').style.opacity = "0";
-                    }
-                    bog_stop();
-                  </script>
-                </td>
-                <td style="padding:8px;width:80%;vertical-align:middle">
-                  <a href="https://github.com/AfterJourney00/mmd_to_smpl.git">
-                    <span class="papertitle">3D Motion Synthesis from MikuMikuDance to SMPL Human Model</span>
-                  </a>
-                  <br>
-                  Chengfeng Zhao, Junbo Qi, <strong>Wangpok Tse</strong>, Zekai Gu
-                  <br>
-                  <em>2025 - 2026 Research Internship at IGL-HKUST</em>
-                  <br>
-                  <a href="https://github.com/AfterJourney00/mmd_to_smpl.git">[project page]</a>
-                  <p></p>
-                  <p>
-                    An automated workflow for composing, rendering, and retargeting humanoid MikuMikuDance (MMD) characters driven by any MMD animations in any blender scenes.
-                  </p>
-                </td>
-              </tr>
+      </div>
+    </section>
 
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="entry-list">
 
-              
-            </tbody>
-          </table>
-          </div>
+        <article class="entry">
+          <p class="date">2022.09 – 2027.06</p>
+          <h3>The University of Hong Kong</h3>
+          <p>B.Eng. in Computer Engineering (Hons)</p>
+          <p>Faculty of Engineering · Hong Kong, China</p>
+        </article>
 
+        <article class="entry">
+          <p class="date">2022.09 – 2027.06</p>
+          <h3>The University of Hong Kong</h3>
+          <p>B.B.A. in Finance (Hons)</p>
+          <p>Faculty of Business Economics · Hong Kong, China</p>
+        </article>
 
-          <div class="module-card">
-          <table style="width:100%;margin:0 auto;border:0;border-spacing:0;padding:16px;">
-            <tbody>
-              <tr>
-                <td>
-                  <h2>Professional Experiences</h2>
-                  <br>
+      </div>
+    </section>
 
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/tc.jpeg" alt="boc" style="width:88%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>Tencent Games, Motus AI Team</strong></p>
-                          <p style="margin:0;">Research Scientist Intern</p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2026.09 - Present<br>
-                          Shenzhen, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
+    <footer>
+      <p>Last updated December 2026.</p>
+    </footer>
 
-
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/swire.png" alt="boc" style="width:100%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>The Swire Group</strong></p>
-                          <p style="margin:0;">AI Engineer Summer Intern</p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2026.06 - 2026.08<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-                  
-
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/dddd.jpg" alt="bps" style="width:90%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>BPS Global Group</strong></p>
-                          <p style="margin:0;">AI Engineer Summer Intern</p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2025.06 - 2025.08<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-
-                  
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/ust.png" alt="hkust" style="width:55%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>HKUST Intelligent Graphics Lab</strong></p>
-                          <p style="margin:0;">Research Assistant Intern</p>
-                          <p style="margin:0;">
-                            Supervised by: 
-                            <a href="https://liuyuan-pal.github.io/">Prof. Yuan Liu</a>
-                          </p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2025.06 - 2025.08<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-
-
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/1631325687808.jpeg" alt="hku_cgvu" style="width:55%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>HKU Computer Graphics Lab</strong></p>
-                          <p style="margin:0;">Research Assistant Intern</p>
-                          <p style="margin:0;">
-                            Supervised by: 
-                            <a href="https://i.cs.hku.hk/~taku/">Prof. Taku Komura</a>
-                          </p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2024.06 - 2025.04<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-
-                  
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-
-
-
-
-          <div class="module-card">
-          <table style="width:100%;margin:0 auto;border:0;border-spacing:0;padding:16px;">
-            <tbody>
-              <tr>
-                <td>
-                  <h2>Education</h2>
-                  <br>
-
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/1631325687808.jpeg" alt="hku_cgvu" style="width:55%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>The University of Hong Kong</strong></p>
-                          <p style="margin:0;">Faculty of Engineering</p>
-                          <p style="margin:0;">B.Eng. in Computer Engineering (Hons)</p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2022.09 - 2027.06<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-
-
-                  <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;">
-                    <tbody>
-                      <tr>
-                        <td style="width:12%;vertical-align:top;padding-right:15px;">
-                          <img src="images/1631325687808.jpeg" alt="hku_cgvu" style="width:55%;height:auto;">
-                        </td>
-                        <td style="vertical-align:top;">
-                          <p style="margin:0;"><strong>The University of Hong Kong</strong></p>
-                          <p style="margin:0;">Faculty of Business Economics</p>
-                          <p style="margin:0;">B.B.A. in Finance (Hons)</p>
-                        </td>
-                        <td style="width:20%; text-align:right; vertical-align:top; white-space:nowrap;">
-                          2022.09 - 2027.06<br>
-                          Hong Kong, China<br>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div style="height: 28px;"></div>
-
-                  
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-
-          
-          
-
-  
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px">
-                  <br>
-                  <p style="text-align:center;font-size:small;">
-                    Last updated Sep 2026.
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-
-
-
+  </main>
 </body>
 </html>

@@ -1,142 +1,107 @@
-/* latin-ext */
+/* Layout, typography, and dark palette adapted from JiYuanFeng.github.io. */
 @font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-a {
-  color: #1772d0;
-  text-decoration: none;
+:root {
+  color-scheme: dark;
+  --background: #030712;
+  --foreground: #f9fafb;
+  --muted: #9ca3af;
+  --secondary: #d1d5db;
+  --border: rgb(255 255 255 / 8%);
+  --link: #2d8cff;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--background);
+  color: var(--foreground);
 }
 
-a:focus,
-a:hover {
-  color: #f09228;
-  text-decoration: none;
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+
+main {
+  width: 100%;
+  max-width: 848px;
+  margin: 0 auto;
+  padding: 64px;
 }
 
-body,
-td,
-th,
-tr,
-p,
-a {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+main > * + * { margin-top: 32px; }
+section { display: flex; flex-direction: column; gap: 12px; }
+h1 { font-size: 18px; font-weight: 700; line-height: 28px; }
+h1 span { margin-left: 6px; }
+h2 { font-size: 14px; font-weight: 700; line-height: 21px; scroll-margin-top: 32px; }
+h3 { font-size: 13px; font-weight: 600; line-height: 1.5; }
+p { font-size: 13px; }
+
+.profile { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.profile-info { flex: 1; min-width: 0; }
+.profile-info > * + * { margin-top: 6px; }
+.intro { max-width: 448px; font-size: 14px; }
+.research-focus { max-width: 448px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.location { color: var(--muted); font-size: 12px; }
+.portrait-link { flex: 0 0 96px; border-radius: 6px; overflow: hidden; }
+.portrait { width: 96px; height: 128px; object-fit: cover; object-position: center; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+}
+.contact-links a:hover { background: #1f2937; }
+.contact-links svg { width: 16px; height: 16px; }
+.rich-links a, .venue { color: var(--link); }
+.rich-links a:hover { color: #64a8ff; }
+
+.publication-list { margin-inline: -12px; }
+.publication {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.publication:last-child { border-bottom: 0; }
+section > .publication { margin-inline: -12px; }
+.thumbnail { display: flex; flex: 0 0 96px; justify-content: center; margin-right: 16px; }
+.thumbnail img { width: 74px; height: 96px; object-fit: contain; background: white; border: 1px solid #1f2937; }
+.publication-info { flex: 1; min-width: 0; }
+.authors { margin-top: 4px; margin-bottom: 4px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.authors strong { color: var(--foreground); font-weight: 700; }
+.paper-links { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 11px; font-weight: 500; line-height: 1.4; }
+.paper-links a:hover { color: var(--foreground); }
+.venue { margin-top: 4px; font-size: 11px; font-style: italic; line-height: 1.4; }
+.description { margin-top: 4px; color: var(--secondary); font-size: 12px; }
+
+.entry { margin-bottom: 4px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+.entry:last-child { margin-bottom: 0; border-bottom: 0; }
+.entry > * + * { margin-top: 4px; }
+.entry p { color: var(--secondary); font-size: 12px; }
+.entry .date { color: var(--muted); }
+footer { color: var(--muted); text-align: center; }
+footer p { font-size: 12px; }
+
+@media (max-width: 767px) {
+  main { max-width: 752px; padding: 16px; }
+  .thumbnail { display: none; }
 }
 
-strong {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-}
-
-h2 {
-  margin: 0;
-  font-weight: normal;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 22px;
-}
-
-.papertitle {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.name {
-  padding-top: 20px;
-  margin: 0;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 32px;
-}
-
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
-}
-
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-span.highlight {
-  background-color: #ffffd0;
-}
-
-.colored-box {
-    color: black;
-    padding: 20px;
-    display: inline-block;
-    border-radius: 10px;
+@media print {
+  main { max-width: 816px; padding: 48px; }
+  .contact-links, footer { display: none; }
+  .publication, .entry { break-inside: avoid; }
 }
