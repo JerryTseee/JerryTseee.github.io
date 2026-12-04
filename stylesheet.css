@@ -49,7 +49,7 @@ p { font-size: 13px; }
 .profile-info { flex: 1; min-width: 0; }
 .profile-info > * + * { margin-top: 6px; }
 .intro { max-width: 448px; font-size: 14px; }
-.research-focus { max-width: 448px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.research-focus { max-width: none; color: var(--muted); font-size: 12px; font-weight: 500; }
 .location { color: var(--muted); font-size: 12px; }
 .portrait-link { flex: 0 0 96px; border-radius: 6px; overflow: hidden; }
 .portrait { width: 96px; height: 128px; object-fit: cover; object-position: center; }
