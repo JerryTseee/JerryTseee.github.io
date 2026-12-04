@@ -50,8 +50,7 @@ p { font-size: 13px; }
 .profile-info > * + * { margin-top: 6px; }
 .intro { max-width: 448px; font-size: 14px; }
 .research-focus { max-width: none; color: var(--muted); font-size: 12px; font-weight: 500; }
-.location { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
-.location svg { width: 12px; height: 12px; flex-shrink: 0; }
+.location { color: var(--muted); font-size: 12px; }
 .portrait-link { flex: 0 0 96px; border-radius: 6px; overflow: hidden; }
 .portrait { width: 96px; height: 128px; object-fit: cover; object-position: center; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
