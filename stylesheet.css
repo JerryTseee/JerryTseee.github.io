@@ -75,8 +75,8 @@ p { font-size: 13px; }
   padding: 8px 12px;
   border-bottom: 1px solid var(--border);
 }
-.publication-list > .publication:not(:last-child) { padding-bottom: 10px; }
-.publication-list > .publication + .publication { padding-top: 10px; }
+.publication-list > .publication:not(:last-child) { padding-bottom: 12px; }
+.publication-list > .publication + .publication { padding-top: 12px; }
 .publication:last-child { border-bottom: 0; }
 section > .publication { margin-inline: -12px; }
 .thumbnail { display: flex; flex: 0 0 96px; justify-content: center; margin-right: 16px; }
